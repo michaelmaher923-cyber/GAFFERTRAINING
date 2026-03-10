@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -58,8 +57,6 @@
         }
         h1 { font-size: 20px; margin-bottom: 10px; color: #fff; }
         p { color: #aaa; font-size: 14px; line-height: 1.6; }
-        
-        /* شكل الكود المشفر */
         .code-display {
             background: #000;
             padding: 20px;
@@ -73,7 +70,6 @@
             text-shadow: 0 0 10px rgba(255, 204, 0, 0.4);
             font-family: 'Courier New', Courier, monospace;
         }
-        
         .btn-copy {
             background: var(--gold);
             color: #000;
@@ -87,77 +83,59 @@
             transition: 0.3s;
         }
         .btn-copy:hover { transform: scale(1.02); background: #e6b800; }
-        
         .footer-text { margin-top: 20px; font-size: 11px; color: #555; }
     </style>
 </head>
 <body>
 
-<div class="container" id="content">
-    </div>
+<div class="container" id="content"></div>
 
 <script>
-    // --- إعدادات الحماية ---
-    // 1. استبدل الرابط أدناه برابط موقع اختصار الروابط الخاص بك
-    const REQUIRED_REFERRER = "link-shortener.com"; 
+    // استخدم اسم الدومين فقط لضمان التحقق
+    const REQUIRED_REFERRER = "short-jambo.ink"; 
 
-    // 2. المعادلة "المستحيلة التخمين" (يجب أن تطابق كود اللعبة 100%)
     function generateSecureDailyCode() {
         const d = new Date();
         const day = d.getDate();
         const month = d.getMonth() + 1;
         const year = d.getFullYear();
-
-        // المعادلة الرياضية المعقدة (يوم * 180 / 70) + (شهر * 33)
         let baseValue = ((day * 180) / 70) + (month * 33) + (year % 100);
-        
-        // الرقم السري الخاص بك (الملح - Salt)
         const secretSalt = 8842; 
-        
-        // دالة التشفير (Sin-Hash) لبعثرة الأرقام ومنع التخمين
         let hash = (Math.sin(baseValue + secretSalt) * 10000);
-        
-        // تحويل الرقم لنظام ست عشري واقتطاع كود احترافي
         let finalHex = Math.abs(Math.floor(hash)).toString(16).toUpperCase();
-        
         return "TR-" + finalHex.padStart(4, '0').slice(-5);
     }
 
-    // --- منطق العرض والتحقق ---
     const contentDiv = document.getElementById('content');
     const userReferrer = document.referrer;
 
-    // التحقق: هل المستخدم دخل مباشرة أم تخطى الرابط؟
     if (userReferrer === "" || !userReferrer.includes(REQUIRED_REFERRER)) {
         contentDiv.innerHTML = `
             <div class="icon-box" style="color: #ff4444; background: rgba(255,68,68,0.1);">
                 <i class="fas fa-user-lock"></i>
             </div>
-            <h1 style="color:#ff4444;">وصول غير قانوني!</h1>
-            <p>نعتذر، لا يمكنك الحصول على الكود إلا من خلال رابط التدريب الموجود داخل اللعبة وتخطي الإعلانات لدعمنا.</p>
-            <button class="btn-copy" style="background:#333; color:#fff;" onclick="window.close()">إغلاق الصفحة</button>
+            <h1 style="color:#ff4444;">وصول غير مسموح!</h1>
+            <p>يجب الدخول عبر رابط التدريب وتخطي الإعلانات للحصول على الكود.</p>
+            <button class="btn-copy" style="background:#333; color:#fff;" onclick="window.close()">إغلاق</button>
         `;
     } else {
-        // إذا كان الدخول صحيحاً
         const code = generateSecureDailyCode();
         contentDiv.innerHTML = `
             <div class="icon-box"><i class="fas fa-award"></i></div>
-            <h1>تهانينا! اكتمل التدريب</h1>
-            <p>انسخ الكود السري التالي وضعه في اللعبة لزيادة قوة لاعبك فوراً:</p>
+            <h1>تم إكمال المهمة!</h1>
+            <p>انسخ الكود وضعه في اللعبة لزيادة القوة:</p>
             <div class="code-display" id="promo-code">${code}</div>
-            <button class="btn-copy" onclick="copyCode()">نسخ الكود والعودة للعبة</button>
-            <div class="footer-text">هذا الكود صالح لمدة 24 ساعة فقط</div>
+            <button class="btn-copy" onclick="copyCode()">نسخ الكود</button>
+            <div class="footer-text">صالح لهذا اليوم فقط</div>
         `;
     }
 
-    // دالة النسخ
     function copyCode() {
         const text = document.getElementById('promo-code').innerText;
         navigator.clipboard.writeText(text).then(() => {
-            alert("تم نسخ الكود بنجاح: " + text);
+            alert("تم النسخ: " + text);
         });
     }
 </script>
-
 </body>
 </html>
